@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按拍摄尺度加细节｜HRC</title>
+<meta name="description" content="nano code2video harness 的 hrc 分支对 v0.2.1 的对比">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=f6ce196f">
+<script>document.documentElement.className='js'</script>
+</head>
+<body class="docpage">
+<svg class="sprite" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 5v14M18 6l-8 6 8 6z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M17 5v14M6 6l8 6-8 6z"/></symbol><symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 11a7 7 0 0 1 12.5-4.3L19 9M19 4v5h-5M20 13a7 7 0 0 1-12.5 4.3L5 15M5 20v-5h5"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-question" viewBox="0 0 24 24"><path d="M8.6 9.2a3.4 3.4 0 1 1 5 3c-1 .6-1.6 1.3-1.6 2.4M12 17.9v.4"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.5 12L12 5.5l6.5 6.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13.5M5.5 12l6.5 6.5 6.5-6.5"/></symbol><symbol id="i-flat" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol><symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.8V12l2.8 1.8"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9.5 7.5L5.5 12l4 4.5M14.5 7.5l4 4.5-4 4.5"/></symbol><symbol id="i-wait" viewBox="0 0 24 24"><path d="M7.5 4.5h9M7.5 19.5h9M8.5 4.5c0 4 3.5 4.6 3.5 7.5s-3.5 3.5-3.5 7.5M15.5 4.5c0 4-3.5 4.6-3.5 7.5s3.5 3.5 3.5 7.5"/></symbol><symbol id="i-half" viewBox="0 0 24 24"><path d="M12 5.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" stroke="none"/><path d="M12 5.5a6.5 6.5 0 0 1 0 13"/></symbol><symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><path d="M7.5 12h9"/></symbol></svg>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><b>HRC</b><span>人、真实感、影视</span></a><nav><a href="../index.html">回到总览</a></nav></div></header>
+<div class="stagebar"><div class="wrap"><b>预览版</b><span>A0 基线和各线的证据是真实数据。成片对照是 A0c 对 Bc 两组，都由 Claude 作者做片；进度见「成片对照」一行。</span></div></div>
+<main>
+<article class="doc"><div class="wrap"><h1>按拍摄尺度加细节</h1>
+<p>开关 <code>detail_scale</code>（把每个包在镜头里的拍摄尺度交给第二轮作者）和 <code>detail_pass</code>（带保护项的细化回合）。结论：不建议默认启用。两个都开时主指标「细节密度」退步；只开 <code>detail_scale</code> 没法判断；只开 <code>detail_pass</code> 没有达到目标。</p>
+<h2>实验设置</h2>
+<p>厨房和雨后院阶两个镜头，两个作者模型，四个版本：A 原版、B 两个都开、S 只开尺度、P 只开保护回合。同机位出 4K 帧，预先固定三块 1:1 局部给评委看。两家评委各问 8 次。</p>
+<h2>结果</h2>
+<p>B 对 A 的得票（16 票里 B 拿到几票）：</p>
+<div class="tablewrap"><table><thead><tr><th>镜头和作者</th><th>B 细节</th><th>B 材质和光照</th><th>S 细节</th><th>P 细节</th></tr></thead><tbody><tr><td>厨房，Astra</td><td class="r">5/16 分不出</td><td class="r">8/16 两家相反</td><td class="r">12/16 只有一家</td><td class="r">12/16 只有一家</td></tr><tr><td>厨房，Opus</td><td class="r">0/16 负</td><td class="r">0/16 负</td><td class="r">15/16 胜</td><td class="r">0/16 负</td></tr><tr><td>院阶，Astra</td><td class="r">0/16 负</td><td class="r">12/16 胜</td><td class="r">6/16 分不出</td><td class="r">0/16 负</td></tr><tr><td>院阶，Opus</td><td class="r">5/16 分不出</td><td class="r">16/16 胜</td><td class="r">8/16 两家相反</td><td class="r">0/16 负</td></tr></tbody></table></div>
+<p>四对合计：</p>
+<div class="tablewrap"><table><thead><tr><th>版本</th><th>细节密度（95% 区间）</th><th>明确胜 / 负</th><th>材质和光照（95% 区间）</th></tr></thead><tbody><tr><td>B 两个都开</td><td>16%（0–31%）</td><td>0 / 2</td><td>56%（19–88%）</td></tr><tr><td>S 只开尺度</td><td>64%（44–84%）</td><td>1 / 0</td><td>67%（47–88%）</td></tr><tr><td>P 只开保护回合</td><td>19%（0–56%）</td><td>0 / 3</td><td>75%（47–97%）</td></tr></tbody></table></div>
+<p>都不足五对，只能当线索。</p>
+<h2>诊断</h2>
+<ul><li>预先固定的三块局部挤在画面左上角，没有覆盖作者加细节的地方。</li><li>保护回合让作者把时间集中到两处，别处的细节反而少了。</li><li>最值得试的是任务分配和反馈，而不是再加一个回合。</li></ul></div></article>
+</main>
+<footer class="foot"><div class="wrap"><span>nano code2video harness，hrc 分支</span><span>更新于 2026-12-31</span><span>字体：Noto Serif SC、Noto Sans SC、Barlow Condensed（<a href="../assets/fonts/LICENSE-NotoCJK.txt">OFL</a>、<a href="../assets/fonts/LICENSE-Barlow.txt">OFL</a>）</span></div></footer>
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" aria-label="close"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cross"/></svg></button><img alt=""></div>
+<div class="tip" id="tip" hidden></div>
+<script src="../assets/app.js?v=f6ce196f"></script>
+</body>
+</html>
