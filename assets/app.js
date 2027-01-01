@@ -32,7 +32,7 @@
     u.setAttribute('href', '#i-' + name); s.appendChild(u);
     return s;
   }
-  function laneClass(g) { g = String(g || '').toLowerCase(); return /^(a0|a1|b|a0c|bc)$/.test(g) ? 'lane-' + g : ''; }
+  function laneClass(g) { g = String(g || '').toLowerCase(); return /^(a0|a1|b|a0c|a1c|bc)$/.test(g) ? 'lane-' + g : ''; }
   function segs(options, value, onPick, cls) {
     // options: [[id, text, disabled, small]]
     var box = el('div', { class: 'segs ' + (cls || '') });
@@ -175,7 +175,8 @@
       var L = { i: i, tag: src.tag || '', name: src.label || '', frames: src.frames || 0, cuts: src.cuts || null, audio: !!src.audio, shown: -1, ready: false };
       L.fr = el('span', { class: 'sp-fr' });
       L.soloBtn = el('button', { class: 'sp-solo', type: 'button', title: UI.solo_this, 'aria-label': UI.solo_this }, icon('expand'));
-      L.head = el('div', { class: 'sp-head' }, el('b', { text: L.tag }), el('span', { class: 'sp-name', text: L.name }), L.fr,
+      L.head = el('div', { class: 'sp-head' }, el('b', { text: L.tag }), el('span', { class: 'sp-name', text: L.name }),
+        src.cfg ? el('span', { class: 'sp-cfg', text: src.cfg }) : null, L.fr,
         src.hi ? el('a', { class: 'sp-hi', href: src.hi, target: '_blank', rel: 'noopener', title: UI.hi, text: '4K' }) : null, src.src && !src.missing ? L.soloBtn : null);
       L.pic = el('div', { class: 'sp-pic' });
       L.el = el('div', { class: 'sp-lane ' + laneClass(src.group) }, L.head, L.pic);
@@ -476,7 +477,13 @@
     var CG = F.groups.filter(function (g) { return g.compare; }); if (!CG.length) CG = F.groups;          // the groups that are compared with each other
     var OG = F.groups.filter(function (g) { return !g.models; }); if (!OG.length) OG = F.groups;           // the groups with every author
     var CM = F.models.filter(function (m) { return CG.every(function (g) { return !g.models || g.models.indexOf(m.id) >= 0; }); }); if (!CM.length) CM = F.models;
-    var st = { brief: null, model: CM[0].id, by: 'group', group: OG[0].id, pass: 1 };
+    var byId = function (id) { return F.groups.filter(function (g) { return g.id === id; })[0]; };
+    var CP = (F.compares || []).map(function (c) { return { id: c.id, label: c.label, groups: [byId(c.old), byId(c.new)] }; })      // the questions: two groups each, the older one first
+      .filter(function (c) { return c.groups[0] && c.groups[1]; });
+    var RD = F.rd || {};                               // per question: its readings [{key, name, again, out}], when the results have several
+    var st = { brief: null, model: CM[0].id, by: CP.length ? 'c:' + CP[0].id : 'group', group: OG[0].id, pass: 1, rd: null };
+    var rdsNow = function () { return st.by.indexOf('c:') === 0 && st.brief.indexOf('x:') !== 0 ? RD[st.by.slice(2)] || [] : []; };
+    var cmpNow = function () { var c = CP.filter(function (x) { return 'c:' + x.id === st.by; })[0]; return c ? c.groups : st.by === 'group' ? CG : null; };
     var bkey = function () { return st.pass > 1 && st.brief.indexOf('x:') !== 0 ? st.brief + st.pass : st.brief; };    // a later pass of a brief is <brief><k>
     var count = function (b) { var n = 0, m, g; for (m in M[b] || {}) for (g in M[b][m]) n++; return n; };
     F.briefs.forEach(function (b) { if (!st.brief && count(b.id)) st.brief = b.id; });
@@ -485,18 +492,23 @@
     for (b0 in M) for (m0 in M[b0]) for (g0 in M[b0][m0]) seen[g0] = 1;
     if (Object.keys(seen).length === 1 && OG.some(function (g) { return seen[g.id]; })) { st.by = 'model'; st.group = Object.keys(seen)[0]; }   // one group so far: put its two authors side by side
     else if (!CG.some(function (g) { return seen[g.id]; }) && OG.some(function (g) { return seen[g.id]; })) { st.by = 'model'; st.group = OG.filter(function (g) { return seen[g.id]; })[0].id; }   // no film of the compared groups yet
-    var sel = el('div', { class: 'fp-sel' }), tests = el('p', { class: 'fp-tests' });
-    host.appendChild(sel); host.appendChild(tests);
+    var sel = el('div', { class: 'fp-sel' }), tests = el('p', { class: 'fp-tests' }), laneInfo = el('div', { class: 'fp-info' });
+    host.appendChild(sel); host.appendChild(tests); host.appendChild(laneInfo);
     var player = HRC.players.films = new SyncPlayer(host, { fps: F.fps || 24, keys: true, cover: 0.12 }), shownBrief = null;
     var full = 0; F.groups.forEach(function (g) { full += g.models ? g.models.length : F.models.length; });
-    var briefSeg = segs(F.briefs.map(function (b) { var n = count(b.id); return [b.id, b.name, false, n < full ? n + '/' + full : '']; })
+    var briefSeg = segs(F.briefs.map(function (b) { var n = count(b.id); return [b.id, b.name, false, '']; })
       .concat(F.extra.map(function (x) { return ['x:' + x.id, x.name]; })), st.brief, function (v) { st.brief = v; update(); });
     var modelSeg = segs(CM.map(function (m) { return [m.id, m.short]; }), st.model, function (v) { st.model = v; update(); });
     var LB = F.labels || {};
-    var bySeg = segs([['group', LB.group || UI.by_group], ['model', LB.model || UI.by_model]], st.by, function (v) { st.by = v; update(); });
+    var bySeg = segs((CP.length ? CP.map(function (c) { return ['c:' + c.id, c.label]; }) : [['group', LB.group || UI.by_group]]).concat([['model', LB.model || UI.by_model]]), st.by, function (v) {
+      st.by = v; update();
+      if (v.indexOf('c:') === 0 && HRC.compare) HRC.compare.open(v.slice(2), true);      // the verdict panel above follows
+    });
     var groupSeg = segs(OG.map(function (g) { return [g.id, g.label]; }), st.group, function (v) { st.group = v; update(); });
-    var gBrief = group(UI.brief, briefSeg), gBy = group(UI.compare, bySeg), gModel = group(UI.author, modelSeg), gGroup = group(UI.group, groupSeg), gPass = group(UI.pass, el('span'));
-    sel.appendChild(gBrief); sel.appendChild(gPass); sel.appendChild(gBy); sel.appendChild(gModel); sel.appendChild(gGroup);
+    var gBrief = group(UI.brief, briefSeg), gBy = group(UI.compare, bySeg), gModel = group(UI.author, modelSeg), gGroup = group(UI.group, groupSeg), gPass = group(UI.pass, el('span')), gRd = group(UI.reading, el('span'));
+    gRd.classList.add('grp-rd');
+    sel.appendChild(gBrief); sel.appendChild(gPass); sel.appendChild(gRd); sel.appendChild(gBy); sel.appendChild(gModel); sel.appendChild(gGroup);
+    var cells = $$('.rcell[data-rd]').filter(function (c) { return c.dataset.rd; });      // the first screen's cells: one per reading of the main question
     var stillsBox = $('#filmstills'), stillsUI = stillsBox && $('.stills-ui', stillsBox), sst = { id: null, l: null, r: null };
 
     function hi(f) { return F.pack4k ? F.pack4k.replace(/\/?$/, '/') + f.src.replace(/^media\//, '') : null; }
@@ -504,10 +516,24 @@
       var x = st.brief.indexOf('x:') === 0 ? F.extra.filter(function (e) { return 'x:' + e.id === st.brief; })[0] : null;
       if (x) return x.lanes;
       var b = M[bkey()] || {};
-      if (st.by === 'group') return CG.map(function (g) {
-        var f = (b[st.model] || {})[g.id];
-        return f ? Object.assign({}, f, { tag: g.label, label: g.name, group: g.id, hi: hi(f) }) : { tag: g.label, label: g.name, group: g.id, missing: true };
-      });
+      var cg = cmpNow();
+      if (cg) {
+        var rds = rdsNow(), rd = rds.filter(function (r) { return r.key === st.rd; })[0] || null;
+        var nameOf = function (k) { var r = rds.filter(function (x) { return x.key === k; })[0]; return r ? r.name : k; };
+        return cg.map(function (g) {
+          var R = (F.runs || {})[g.id] || {}, key = bkey() + '.' + st.model;
+          var ag = rd && rd.again ? (R.again || {})[key] : null;      // this reading takes the film made anew beside the frozen one
+          var f = ag ? ag.film : (b[st.model] || {})[g.id];
+          var inn = ag ? ag['in'] : (R['in'] || {})[key], notes = [];
+          if (inn && rds.length) notes.push(inn.length ? UI.in_rd + inn.map(nameOf).join('、') : UI.in_none);      // the readings that count this film
+          if (!ag && (R.r2 || {})[key]) notes.push(R.r2[key]);        // a frozen pool: how many packages of round two the tree took
+          var base = { tag: g.label, label: g.name, group: g.id, cfg: (ag ? ag.cfg : (R.cfg || {})[key]) || '', notes: notes, again: !!ag };
+          if (f) return Object.assign({}, f, base, { hi: hi(f) });
+          // no film on the page: the result file has one (not copied here yet), or the run ended without one and says why, or there is none yet
+          base.missing = (ag || (R.has || {})[key]) ? UI.film_soon : (R.none || {})[key] || true;
+          return base;
+        });
+      }
       return F.models.map(function (m) {
         var f = (b[m.id] || {})[st.group];
         return f ? Object.assign({}, f, { tag: m.short, label: m.name, hi: hi(f) }) : { tag: m.short, label: m.name, missing: true };
@@ -515,14 +541,39 @@
     }
     function update() {
       var isX = st.brief.indexOf('x:') === 0;
-      gBy.hidden = isX; gModel.hidden = isX || st.by !== 'group' || CM.length < 2; gGroup.hidden = isX || st.by !== 'model' || OG.length < 2;
+      gBy.hidden = isX; gModel.hidden = isX || st.by === 'model' || CM.length < 2; gGroup.hidden = isX || st.by !== 'model' || OG.length < 2;
       var info = isX ? F.extra.filter(function (e) { return 'x:' + e.id === st.brief; })[0] : F.briefs.filter(function (b) { return b.id === st.brief; })[0];
       tests.textContent = info ? (info.note || info.tests || '') : '';
       var ps = (!isX && info && info.passes) || [1];
       if (ps.indexOf(st.pass) < 0) st.pass = ps[0];
       gPass.hidden = ps.length < 2;
       if (!gPass.hidden) gPass.replaceChild(segs(ps.map(function (k) { return [k, UI.pass_n.replace('{n}', k)]; }), st.pass, function (v) { st.pass = +v; update(); }), gPass.lastChild);
-      player.setLanes(lanesNow(), shownBrief === bkey());     // the same brief keeps its place on the time line
+      var rds = rdsNow();                                   // the readings of this question: which one the films on screen belong to
+      gRd.hidden = rds.length < 2;
+      if (!gRd.hidden) {
+        if (!rds.some(function (r) { return r.key === st.rd; })) st.rd = rds[0].key;
+        gRd.replaceChild(segs(rds.map(function (r) { return [r.key, r.name]; }), st.rd, function (v) { st.rd = v; update(); }), gRd.lastChild);
+      }
+      var onMain = !gRd.hidden && st.by === 'c:' + F.main;
+      cells.forEach(function (c) { c.setAttribute('aria-pressed', String(onMain && c.dataset.rd === st.rd)); });
+      var lanes = lanesNow(), rd = rds.filter(function (r) { return r.key === st.rd; })[0];
+      laneInfo.textContent = '';
+      var said = function (L) { return !!(L.notes && (L.notes.length || L.cfg)); };
+      var anyInfo = lanes.some(said);
+      laneInfo.className = 'fp-info' + (anyInfo ? ' n' + lanes.length : '');
+      lanes.forEach(function (L) {                          // above the films, a column per lane: its settings file, the readings its film belongs to, round two
+        if (!anyInfo) return;
+        var line = el('p', { class: 'fp-lane ' + laneClass(L.group) + (said(L) ? '' : ' empty'), 'data-group': L.group || '' });
+        if (said(L)) {
+          line.appendChild(el('b', { text: L.tag }));
+          if (L.cfg) line.appendChild(el('i', { class: 'fp-cfg', text: L.cfg }));
+          L.notes.forEach(function (n) { line.appendChild(el('span', { text: n })); });
+        }
+        laneInfo.appendChild(line);
+      });
+      var why = rd && !gRd.hidden ? rd.out[bkey() + '.' + st.model] : null;       // this reading does not have the pair: the file's reason
+      if (why) laneInfo.appendChild(el('p', { class: 'fp-out', text: rd.name + UI.rd_lacks + why }));
+      player.setLanes(lanes, shownBrief === bkey());        // the same brief keeps its place on the time line
       shownBrief = bkey();
       stills();
     }
@@ -532,7 +583,7 @@
       var list = (F.stills || []).filter(function (s) {
         if (s.brief !== bkey()) return false;
         if (isX) return true;
-        return st.by === 'group' ? (s.model === st.model && !s.group) : (s.group === st.group && !s.model);
+        return st.by !== 'model' ? (s.model === st.model && !s.group) : (s.group === st.group && !s.model);
       });
       stillsBox.hidden = !list.length;
       if (!list.length) return;
@@ -540,6 +591,8 @@
       sst.id = cur.id; sst.title = cur.title;
       var known = F.groups.concat(F.models), sides = known.filter(function (g) { return cur.sides[g.id]; }).map(function (g) { return g.id; });
       Object.keys(cur.sides).forEach(function (k) { if (sides.indexOf(k) < 0) sides.push(k); });
+      var cg = cmpNow();                                // a question: its older group on the left, its newer one on the right
+      if (cg && cg.length === 2 && sst.cmp !== st.by && sides.indexOf(cg[0].id) >= 0 && sides.indexOf(cg[1].id) >= 0) { sst.l = cg[0].id; sst.r = cg[1].id; sst.cmp = st.by; }
       if (sides.indexOf(sst.l) < 0) sst.l = sides[0];
       if (sides.indexOf(sst.r) < 0 || sst.r === sst.l) sst.r = sides[sides.length - 1];
       var meta = function (id) {
@@ -559,6 +612,48 @@
       stillsUI.appendChild(HRC.wipes.stills);
     }
     update();
+    HRC.films = {
+      state: st,
+      setCompare: function (qid) {                    // a tab of the comparison was picked: its two groups side by side, when either has a film
+        var c = CP.filter(function (x) { return x.id === qid; })[0];
+        if (!c || st.by === 'c:' + qid) return;
+        if (st.by === 'model' && !c.groups.some(function (g) { return seen[g.id]; })) return;
+        st.by = 'c:' + qid; bySeg.set(st.by); update();
+      },
+      setReading: function (key) {                    // a cell of the first screen was picked: the main question in that reading
+        if (!(RD[F.main] || []).some(function (r) { return r.key === key; })) return;
+        if (st.brief.indexOf('x:') === 0) { st.brief = F.briefs[0].id; briefSeg.set(st.brief); }
+        st.by = 'c:' + F.main; bySeg.set(st.by); st.rd = key; update();
+        if (HRC.compare) HRC.compare.open(F.main, true);
+      },
+      lanes: lanesNow
+    };
+    cells.forEach(function (c) { c.addEventListener('click', function () { HRC.films.setReading(c.dataset.rd); }); });
+  }
+
+  /* ---------- the film-level comparison: a tab per question ---------- */
+  function initCompare() {
+    $$('[data-cmp]').forEach(function (box) {
+      var tabs = $$('.cmp-tab', box), panels = $$('.cmp-panel', box);
+      var open = function (qid, fromFilms, focus) {
+        if (!tabs.some(function (t) { return t.dataset.q === qid; })) return;
+        tabs.forEach(function (t) { var on = t.dataset.q === qid; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+        panels.forEach(function (p) { p.hidden = p.dataset.q !== qid; });
+        if (!fromFilms && HRC.films) HRC.films.setCompare(qid);
+      };
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { open(t.dataset.q); });
+        t.addEventListener('keydown', function (e) {
+          var j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : -9;
+          if (j === -9) return;
+          e.preventDefault(); open(tabs[(j + tabs.length) % tabs.length].dataset.q, false, true);
+        });
+      });
+      HRC.compare = { open: open };
+    });
+    $$('a[data-q]').forEach(function (a) {              // lines elsewhere on the page that stand for one question
+      a.addEventListener('click', function () { if (HRC.compare) HRC.compare.open(a.dataset.q); });
+    });
   }
 
   /* ---------- evidence viewers in the cards ---------- */
@@ -605,7 +700,7 @@
     var lane = function (r, side) { return Object.assign({ group: side === 'a' ? 'A0' : 'B' }, r); };
     if ((kind === 'wipe' || kind === 'pair' || kind === 'abaudio') && a && b && a.video && b.video) {
       p = this.player = HRC.players['ev:' + this.id] = new SyncPlayer(view, {
-        fps: a.fps || 24, compact: true, preload: 'metadata', audioFollows: kind === 'abaudio',
+        fps: a.fps || 24, compact: true, preload: 'metadata', cover: v.cover || 0, audioFollows: kind === 'abaudio',
         modes: kind === 'abaudio' ? ['solo'] : ['wipe', 'grid'], mode: kind === 'abaudio' ? 'solo' : kind === 'pair' ? 'grid' : 'wipe'
       });
       p.setLanes([lane(a, 'a'), lane(b, 'b')]);
@@ -728,7 +823,7 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  initEvidence(); initFilms(); initPanels(); initSwitchFilter(); initLightbox(); initTips(); initNav();
+  initEvidence(); initFilms(); initCompare(); initPanels(); initSwitchFilter(); initLightbox(); initTips(); initNav();
   HRC.ready = true;
 })();
 

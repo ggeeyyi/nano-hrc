@@ -542,7 +542,7 @@ table.sw tr.hide{display:none}
 .dtable th,.dtable td{padding:8px 14px 8px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;color:var(--ink2)}
 .dtable thead th{border-top:0;padding-top:0;font-size:12.5px;color:var(--ink3)}
 .dtable tbody th{color:var(--ink);min-width:11em}
-.dtable td:last-child{padding-right:0}
+.dtable td:last-child{padding-right:0;min-width:7.5em}
 .dtable strong,.dnotes strong,.llist strong{color:var(--ink);font-weight:500}
 .dtable code,.dnotes code,.llist code{font-size:12px;white-space:normal;word-break:break-all}
 .dnotes li,.llist li{position:relative;padding:8px 0 8px 20px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--ink2)}
@@ -638,3 +638,415 @@ ol.llist li::before{content:counter(ll);position:absolute;left:0;top:8px;font:60
 .lnsw a:hover{border-bottom-color:var(--ink2)}
 .lnsw .fate{font-size:12px}
 @media (max-width:760px){.lanes.derived th,.lanes.derived td{display:block;padding:2px 0;border-top:0}.lanes.derived thead{display:none}.lanes.derived tbody tr{display:block;padding:10px 0;border-top:1px solid var(--line)}}
+
+/* ---- the film-level comparison as two questions (A0c:Bc, A1c:Bc), the show film, final head, process ---- */
+.lane-a1c{--lane:var(--a1)}
+a.three-row{padding:7px 0;text-decoration:none}
+a.three-row+a.three-row{border-top:1px solid var(--line)}
+.three-row .three-h{font:600 13px/1.3 var(--num);letter-spacing:.05em;color:var(--ink3);min-width:3.4em}
+.three-t{font:700 17px/1.35 var(--serif);color:var(--ink)}
+.three-n{font-size:13px;color:var(--ink3);white-space:nowrap}
+a.three-row:hover .three-t{text-decoration:underline;text-underline-offset:4px}
+.cmp-fake{display:inline-block;margin-right:10px;padding:1px 9px;font-size:12.5px;line-height:20px;color:var(--bad-ink);border:1px solid var(--bad);border-radius:2px}
+.vq{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.vq>span:first-child{font:600 12.5px/1.3 var(--num);letter-spacing:.05em;color:var(--ink3);min-width:3.4em}
+.vcard .vq.sub{margin:2px 0 8px}
+.vcard .vq.sub .stamp{margin:0;font:400 14px/1.5 var(--sans)}
+.vcard .vq.sub .stamp b{font-weight:500;font-size:14px}
+.vcard .vq.sub .stamp .ic{width:18px;height:18px;padding:2.5px}
+
+.cmp{margin:10px 0 36px}
+.cmp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line2)}
+.cmp-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 22px 11px 0;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--ink2)}
+.cmp-tab+.cmp-tab{padding-left:22px;border-left:1px solid var(--line)}
+.cmp-tab small{font:600 12.5px/1.3 var(--num);letter-spacing:.05em;color:var(--ink3)}
+.cmp-tab b{font:700 19px/1.35 var(--serif);color:var(--ink2)}
+.cmp-tab[aria-selected=true]{border-bottom-color:var(--b)}
+.cmp-tab[aria-selected=true] b{color:var(--ink)}
+.cmp-tab:hover b{color:var(--ink)}
+.cmp-tab-v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--ink3)}
+.cmp-panel{padding-top:14px}
+.cmp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.cmp-note{margin-top:6px;max-width:84ch;font-size:14px;line-height:1.7;color:var(--ink2)}
+.cmp-third{font-size:13px;color:var(--ink3)}
+.cmp-sets .seg{padding:3px 10px;font-size:13px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line)}
+.cdir{min-width:0;padding:14px 22px 6px 0;border-right:1px solid var(--line)}
+.cdir+.cdir{padding-left:22px}
+.cdir:last-child{border-right:0;padding-right:0}
+.cdir h3{font:500 15px/1.5 var(--sans);color:var(--ink2)}
+.cdir h3 small{font:600 12.5px/1 var(--num);letter-spacing:.05em;color:var(--ink3);margin-right:8px}
+.cdir>.stamp{margin:4px 0 10px;font:700 24px/1.3 var(--serif);white-space:normal;flex-wrap:wrap}
+.cdir>.stamp b{font-weight:700}
+.cdir>.stamp .ic{width:24px;height:24px;padding:3.5px}
+.cdir>.stamp i{font:400 13px/1.5 var(--sans)}
+.cdir>.stamp.tone-unk b,.cdir>.stamp.tone-wait b{font-size:19px}
+.cit{padding:9px 0 8px;border-top:1px solid var(--line)}
+.cit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.cit-n{font-weight:500}
+.cit.info .cit-n{font-weight:400;color:var(--ink2)}
+.cit-f{font-size:12.5px;line-height:1.6;color:var(--ink3)}
+.cit .ivrow{grid-template-columns:minmax(0,1fr) 84px;column-gap:10px}
+.cit .iv-num b{font-size:17px}
+.cit .iv-num i{display:block;margin:3px 0 0;font-size:12px}
+.cit-more{border-top:1px solid var(--line)}
+.cit-more summary{padding:7px 0;font-size:12.5px;color:var(--ink3);cursor:pointer}
+.cit-more summary i{font:600 12.5px/1 var(--num);font-style:normal;margin-left:7px}
+.cit-more .cit:first-of-type{border-top:0;padding-top:0}
+.pvrow{display:grid;grid-template-columns:3.6em minmax(0,1fr) 62px;column-gap:8px;align-items:center;padding:1px 0}
+.pv-f{font-size:12px;line-height:1.5;color:var(--ink3);white-space:nowrap}
+.pv{position:relative;display:block;height:18px}
+.pv::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.pv>span{position:absolute;top:50%}
+.pv-bar{height:4px;margin-top:-2px;border-radius:2px;background:var(--b);min-width:1px}
+.pv-bar.dn{background:var(--ink3)}
+.pv-old{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--screen)}
+.pv-new{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--b)}
+.pv-ph{height:14px;margin-top:-7px;border-left:1px dashed var(--ink2)}
+.pv-num{font:500 13px/1 var(--num);text-align:right;white-space:nowrap;color:var(--ink)}
+/* one judge family only: the plot wears the waiting colour, not the colour of the newer side */
+.cit.one .iv-ci,.cit.one .iv-dot,.cit.one .pv-bar,.cit.one .pv-new{background:var(--wait)}
+.cmp-read{margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink3)}
+.cmp-read .asof{margin-left:0}
+.showfilm{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.showfilm h3{display:flex;align-items:baseline;gap:12px;font:700 19px/1.3 var(--serif)}
+.showtag{font:400 12.5px/20px var(--sans);color:var(--ink2);border:1px dashed var(--line2);padding:0 8px;border-radius:2px}
+.showfilm .ev-none{max-width:560px;aspect-ratio:auto;padding:26px 0;margin-top:10px}
+.showfilm .ev{max-width:960px;margin-top:10px}
+
+.dq{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;color:var(--ink3)}
+.dq>span:first-child{font:600 12.5px/1 var(--num);letter-spacing:.05em}
+/* in a direction the two groups are named by their labels only */
+.dq>span:first-child{white-space:nowrap}
+.dq .chip{gap:0;font-size:0}
+.dq .chip b{font-size:15px}
+.dq .stamp{white-space:nowrap}
+.dlesson{margin:0 0 26px;padding:12px 18px;max-width:104ch;border-left:3px solid var(--b);background:var(--panel);font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.dlesson strong{color:var(--ink);font-weight:500}
+.dpara{margin-top:12px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.dpara code{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.dextra{margin:0 0 44px}
+.dextra h3{font:700 19px/1.3 var(--serif);margin-bottom:2px}
+.dextra .tablewrap{overflow-x:auto;margin-top:12px}
+.dextra .dtable tbody th{min-width:9em}
+.dmore summary{margin-top:10px;font-size:13px;color:var(--ink3);cursor:pointer}
+.dmore .dnotes{margin-top:6px}
+.res-head{margin:2px 0 6px;font-size:13px;line-height:1.5;color:var(--ink)}
+
+.mergedblock table.sw td.dir{font:600 14px/1.6 var(--num)}
+.hnote.after{margin-top:12px}
+.hnote code{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.headline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+code.sha{font-size:13px}
+.headc{margin-top:10px}
+.headc li{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.headc li::before{content:"+";font:600 14px/1.6 var(--num);color:var(--ink3)}
+.headc li span{flex:1;min-width:0}
+.headc .grew{font:500 13px/1.6 var(--num);color:var(--ink);white-space:nowrap}
+.sha-wait{font-style:normal;font-size:12px;line-height:20px;color:var(--wait);border:1px dashed currentColor;padding:0 7px;border-radius:2px;white-space:nowrap}
+.lgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1080px){
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cdir:nth-child(2){border-right:0;padding-right:0}
+  .cdir:nth-child(3){padding-left:0}
+  .cdir:nth-child(n+3){border-top:1px solid var(--line)}
+  .lgrid.four{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .cmp-tab{padding:10px 10px 8px 0}
+  .cmp-tab+.cmp-tab{padding-left:10px}
+  .cmp-tab b{font-size:15px}
+  .cgrid{grid-template-columns:1fr}
+  .cdir,.cdir+.cdir,.cdir:nth-child(2),.cdir:nth-child(3){padding:14px 0 4px;border-right:0}
+  .cdir+.cdir{border-top:1px solid var(--line2)}
+  a.three-row{gap:4px 12px}
+  .three-t{font-size:15px}
+  .headc li{flex-wrap:wrap}
+  .dlesson{padding:10px 14px}
+}
+
+/* ---- two readings of the film-level results (frozen settings / raised time limit), side by side; neither is the conclusion ---- */
+.rd2{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 14px;vertical-align:middle;min-width:0}
+.rd{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.rd .stamp b{white-space:nowrap}
+.rd-l{flex:none;font:500 11.5px/18px var(--sans);font-style:normal;letter-spacing:.02em;color:var(--ink2);padding:0 6px;border:1px solid var(--line2);border-radius:2px;white-space:nowrap}
+[data-rd=raised]>.rd-l{border-style:dashed}
+.rd-diff{display:none;font-style:normal}
+/* the two readings say different things: the pair is framed so that both are read */
+.rd2.differ{padding:3px 9px;border:1px solid var(--ink3);border-radius:3px}
+.rd2.col{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:6px 0 12px}
+.rd2.col .rd{flex-direction:column;align-items:flex-start;gap:3px}
+.rd2.col.differ{padding:8px 10px 8px;border-color:var(--ink2);background:var(--panel)}
+.rd2.col .rd-diff{display:block;font:500 12px/1.4 var(--sans);color:var(--ink)}
+.rd2.col .rd-diff::before{content:"≠";margin-right:6px;font-family:var(--num);color:var(--ink2)}
+.cdir .rd2.col .stamp{font:700 21px/1.3 var(--serif);white-space:normal;flex-wrap:wrap}
+.cdir .rd2.col .stamp b{font-weight:700}
+.cdir .rd2.col .stamp .ic{width:22px;height:22px;padding:3px}
+.cdir .rd2.col .stamp i{font:400 13px/1.5 var(--sans)}
+.cdir .rd2.col .stamp.tone-unk b,.cdir .rd2.col .stamp.tone-wait b{font-size:18px}
+.vcard .rd2.col{margin:6px 0 4px}
+.vcard .rd2.col .stamp{margin:0;font-size:22px;white-space:normal;flex-wrap:wrap}
+.vcard .rd2.col .stamp .ic{width:22px;height:22px;padding:3px}
+.vcard .rd2.col .stamp.tone-unk b,.vcard .rd2.col .stamp.tone-wait b{font-size:19px}
+.vcard .rd2.col .stamp i{font:400 13px/1.5 var(--sans)}
+.vcard .vq.sub .rd2{gap:2px 12px}
+.three-n[data-rd]{padding-right:2px}
+.three-miss{font-size:13px;color:var(--bad-ink);white-space:nowrap}
+.cmp-tab-v .rd2,.three-film .rd2,.dq .rd2{font-size:13px}
+.dq .rd2 .stamp{white-space:nowrap}
+/* one item in two readings: one under the other, each with its own verdict, interval and counts */
+.cit.two .cit-h{margin-bottom:1px}
+.cit-rd{padding:5px 0 3px}
+.cit-rd+.cit-rd{border-top:1px dotted var(--line2)}
+.cit-rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;font-size:13px;line-height:1.5}
+.cit.two.differ{box-shadow:inset 2px 0 0 var(--ink2);padding-left:10px}
+.cit-rd.one .iv-ci,.cit-rd.one .iv-dot,.cit-rd.one .pv-bar,.cit-rd.one .pv-new{background:var(--wait)}
+.rd-note{margin-top:6px;max-width:112ch;font-size:13px;line-height:1.8;color:var(--ink3)}
+.rd-note code{font-size:12px}
+.rd-def{display:block;margin-top:2px}
+.rd-def .rd-l{margin-right:6px;vertical-align:1px}
+/* the films behind a question: how many came out, which did not, and a chip per film with its settings file */
+.runs-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.runs-sum .three-h{font:600 13px/1.3 var(--num);letter-spacing:.05em;color:var(--ink3)}
+.runs-g{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
+.runs-g .chip,.runs-row .chip{flex:none;gap:0;font-size:0}
+.runs-g .chip b,.runs-row .chip b{font-size:15px}
+.runs-miss{font-weight:500;color:var(--bad-ink)}
+.runs{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.runs h4{margin-bottom:6px;font:500 13.5px/1.5 var(--sans);color:var(--ink2)}
+.runs-row{display:flex;align-items:flex-start;gap:12px;padding:4px 0}
+.runs-row .chip{min-width:2.6em;line-height:26px}
+.fcs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.fc{display:inline-flex;align-items:center;gap:6px;padding:0 8px;font-size:12.5px;line-height:24px;border:1px solid var(--line2);border-radius:2px;color:var(--ink2);white-space:nowrap}
+.fc b{font-weight:500;color:var(--ink)}
+.fc i{font-style:normal}
+.fc-cfg{font:600 12px/1 var(--num);letter-spacing:.03em;color:var(--ink2)}
+.fc.cfg-raised{border-style:dashed;border-color:var(--ink3)}
+.fc.cfg-raised .fc-cfg{color:var(--b-ink)}
+.fc-x{font-size:12px;color:var(--ink3)}
+.fc-x.fc-out{color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}
+.fc.stopped:not(.not-frozen){border-style:dashed}
+.rd-cfg{margin-left:8px;color:var(--ink2)}
+.fc.none{border:1px dashed var(--bad)}
+.fc.none b{color:var(--ink2)}
+.fc.none .fc-x{font-weight:500;color:var(--bad-ink)}
+.fc.wait{border-style:dotted}
+.fc.wait b{font-weight:400;color:var(--ink3)}
+.runs-out{margin-top:10px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.runs-out p{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.runs-out li{position:relative;padding:3px 0 3px 16px}
+.runs-out li::before{content:"";position:absolute;left:0;top:1.15em;width:8px;height:1px;background:var(--ink3)}
+.runs-out li b{margin-right:8px;font-weight:500;color:var(--ink)}
+.runs-out li small{margin-left:8px;font-size:12px;color:var(--ink3)}
+.fc-x.nofilm{margin-right:8px;padding:0 6px;font-style:normal;font-weight:500;color:var(--bad-ink);border:1px dashed var(--bad);border-radius:2px;white-space:nowrap}
+.sp-head .sp-cfg{flex:none;align-self:center;font:600 12px/18px var(--num);padding:0 6px;border:1px dashed var(--line2);border-radius:2px;color:var(--ink2)}
+/* the cell beside the estimate by the frozen limits: what the records cannot place */
+[data-rd=unknown]>.rd-l{border-style:dotted;color:var(--ink3)}
+.three-n .sha-wait,.runs-out .sha-wait{margin-left:6px}
+.rd-def b{font-weight:500;color:var(--ink)}
+.show-more{margin-top:2px;font-size:13px;color:var(--ink3)}
+/* limits: what this round found in real runs */
+.lfound{max-width:112ch;margin-bottom:34px;padding:14px 18px 6px;border-left:3px solid var(--b);background:var(--panel)}
+.lfound h3{margin-bottom:2px;font:700 17px/1.3 var(--serif)}
+.lfound .llist li:first-child{border-top:0}
+/* limits: what the reviewers found, with a place for what was done about each point; a sentence under a list */
+.lreview{border-left-color:var(--ink3)}
+.lreview-p{margin:6px 0 10px;font-size:14.5px;line-height:1.75}
+.lreview-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 0 10px;border-top:1px solid var(--line)}
+.lreview-t h4{font:500 13.5px/1.5 var(--sans);color:var(--ink2)}
+.lreview-t table{flex:1 1 100%}
+.lnote{margin-top:10px;padding-top:9px;border-top:1px dotted var(--line2);font-size:14px;line-height:1.75;color:var(--ink)}
+@media (max-width:760px){
+  .rd2{gap:3px 10px}
+  .three-film{flex-wrap:wrap;gap:3px 8px}
+  .three-film .rd2,.cmp-tab-v .rd2{flex:1 1 100%}
+  .cmp-tab-v .rd2{flex-direction:column;align-items:flex-start;gap:5px}
+  .cmp-tab-v .rd{flex-wrap:wrap;gap:2px 6px}
+  .runs-row{flex-direction:column;gap:4px}
+  .runs-g{display:flex}
+}
+
+/* ---- 01-01: several readings side by side; a conclusion is the file's text and, on the same line, its beside ---- */
+.cc{display:inline;min-width:0}
+.cc>.stamp{display:inline;white-space:normal}
+.cc>.stamp .ic{display:inline-block;vertical-align:-.2em;margin-right:7px}
+.cc>.stamp b{white-space:nowrap}
+.cc>.stamp i{margin-left:1px}
+.cc-b{margin-left:.7em;font:400 12.5px/1.65 var(--sans);color:var(--ink3)}
+.rd2{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.rd{display:block}
+.rd>.rd-l{display:inline-block;margin-right:8px;vertical-align:.08em}
+.rd2.col{gap:10px;margin:6px 0 12px}
+.rd2.col .rd{display:block}
+.rd2.col .rd>.rd-l{display:table;margin:0 0 3px}
+[data-rd=bc2]>.rd-l,[data-rd=bc2] .rcell-h>.rd-l{border-style:dashed;color:var(--b-ink)}
+.rd-reg{font:500 12px/1.5 var(--num);letter-spacing:.02em;color:var(--ink3)}
+.cdir>.cc>.stamp{font:700 24px/1.3 var(--serif)}
+.cdir>.cc>.stamp b{font-weight:700}
+.cdir>.cc>.stamp .ic{width:24px;height:24px;padding:3.5px}
+.cdir>.cc>.stamp i{font:400 13px/1.5 var(--sans)}
+.cdir>.cc>.stamp.tone-unk b,.cdir>.cc>.stamp.tone-wait b{font-size:19px}
+.cdir>.cc{display:block;margin:4px 0 10px}
+.cdir .rd2.col .stamp{font-size:20px}
+.vcard .cc>.stamp,.vcard .rd2.col .cc>.stamp{margin:0}
+.vcard .vq{display:block}
+.vcard .vq>span:first-child{display:block;margin:8px 0 2px}
+.dq{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:3px 0}
+.dq>.rd2,.dq>.cc{flex:1 1 100%;font-size:13px}
+.dq .cc>.stamp,.dq .rd2 .cc>.stamp{white-space:normal}
+.cit-h>.cc,.cit-rh>.cc{min-width:0}
+.cmp-tab-v .chip{font-size:12.5px}
+.cmp-tab-v .chip b{font-size:15px}
+.cmp-tab-v .three-cmp{gap:10px}
+.rd-legend{display:inline-flex;flex-wrap:wrap;gap:4px 22px}
+.rd-legend .rd-def{display:inline-flex;align-items:center;gap:8px;margin:0}
+.rd-legend .rd-def .rd-l{margin:0;vertical-align:0}
+
+/* the first screen: the question, a cell per reading with the whole-film conclusion, one line, the player */
+.hero.first{padding:22px 0 44px;background:var(--screen)}
+.hero.first .sp-stage.mode-grid{--maxh:max(220px,min(58vh,100vh - 540px))}      /* two films side by side stay on the first screen; a wipe or one film may be larger */
+.rtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
+.rtop h1{font:700 clamp(21px,2.2vw,28px)/1.35 var(--serif);letter-spacing:.01em}
+.rtop h1 small{margin-right:12px;font:600 13px/1 var(--num);letter-spacing:.05em;color:var(--ink3);vertical-align:.2em}
+.rtop-film{margin-left:auto;font-size:13px;color:var(--ink3)}
+.rcells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line)}
+.rcells.n1{grid-template-columns:1fr}
+.rcells.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rcell{position:relative;display:block;min-width:0;padding:12px 22px 13px 0;text-align:left;border-right:1px solid var(--line)}
+.rcell+.rcell{padding-left:22px}
+.rcell:last-child{border-right:0;padding-right:0}
+button.rcell:hover .rd-l{color:var(--ink);border-color:var(--ink2)}
+button.rcell[aria-pressed=true]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--ink)}
+.rcell-h{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-bottom:5px}
+.rcell>.cc{display:block}
+.rcell>.cc>.stamp{font:700 25px/1.3 var(--serif)}
+.rcell>.cc>.stamp b{font-weight:700}
+.rcell>.cc>.stamp .ic{width:24px;height:24px;padding:3.5px}
+.rcell>.cc>.stamp i{font:400 13.5px/1.6 var(--sans);color:var(--ink2)}
+.rcell>.cc>.stamp.tone-unk b,.rcell>.cc>.stamp.tone-wait b{font-size:21px}
+.rcell>.cc>.cc-b{font-size:12.5px}
+.rline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:9px 0 16px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.rline a{color:var(--ink);text-underline-offset:4px}
+.rline .asof{margin-left:auto}
+.rline .cmp-fake{margin-right:0}
+.hero.first .fp-sel{margin-bottom:12px}
+.hero.first .band-note{margin-top:14px;font-size:13px;color:var(--ink3)}
+.fp-info{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:2px 6px;margin:-8px 0 10px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.fp-info.n2{--n:2}
+.fp-info.n3{--n:3}
+.fp-out{grid-column:1/-1}
+.fp-info:empty{display:none}
+.fp-lane{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+.fp-lane b{font:600 15px/1 var(--num);letter-spacing:.03em;color:var(--ink);padding-left:8px;border-left:3px solid var(--lane,var(--a0))}
+.fp-cfg{font:600 12px/18px var(--num);font-style:normal;padding:0 6px;border:1px dashed var(--line2);border-radius:2px;color:var(--ink2);white-space:nowrap}
+.fp-lane span+span::before{content:"·";margin-right:12px;color:var(--ink3)}
+.fp-out{padding-left:11px;color:var(--ink)}
+
+/* the second screen: the numbers */
+.hero.about{border-top:1px solid var(--line)}
+.hero-h{font:700 clamp(30px,3.9vw,52px)/1.3 var(--serif);letter-spacing:.01em}
+
+/* the films of a question: those made anew beside the frozen ones, round two of the frozen pools */
+p.rd-cfg{margin:0 0 6px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.runs-tag{flex:none;font:400 12px/26px var(--sans);font-style:normal;color:var(--ink3);white-space:nowrap}
+.runs-r2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;margin-top:10px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.runs-r2 .three-h{font:600 13px/1.3 var(--num);letter-spacing:.05em;color:var(--ink3)}
+.r2 b{margin-right:8px;font-weight:500;color:var(--ink)}
+.fc.out{border-style:dashed}
+.runs-out[data-rd=unknown]{margin-top:2px}
+
+/* method: what the first screen only links to */
+.mtop{margin-bottom:44px;padding-bottom:38px;border-bottom:1px solid var(--line)}
+.mtop.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.mtop h3{margin-bottom:12px;font:700 21px/1.3 var(--serif)}
+.mscope .hero-points{margin-top:0;max-width:none}
+.mrds li{padding:11px 0;border-top:1px solid var(--line)}
+.mrds li:first-child{padding-top:0;border-top:0}
+.mrds .rd-reg{margin-left:10px}
+.mrds p{margin-top:4px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.mrd .hnote{margin:0 0 12px}
+@media (max-width:1080px){
+  .mtop.two{grid-template-columns:1fr;gap:32px}
+  .rcells{grid-template-columns:1fr}
+  .rcell,.rcell+.rcell{padding:10px 0 11px;border-right:0;border-top:1px solid var(--line)}
+  .rcell:first-child{border-top:0}
+  button.rcell[aria-pressed=true]::before{top:0;bottom:0;left:-10px;right:auto;width:3px;height:auto}
+}
+@media (max-width:760px){
+  .hero.first{padding:14px 0 32px}
+  .rtop-film{margin-left:0}
+  .rcell>.cc>.stamp{font-size:21px}
+  .rcell>.cc>.stamp.tone-unk b,.rcell>.cc>.stamp.tone-wait b{font-size:18px}
+  .rline .asof{margin-left:0}
+  .hero-h br{display:none}
+  .runs-row.again{gap:2px}
+  .mtop{margin-bottom:32px;padding-bottom:28px}
+}
+
+/* ---- 01-01: the code table by class of file (integ/CODESIZE.json); the head in one line ---- */
+.cs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:14px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.cs-head code.sha{font-size:15px;color:var(--ink)}
+.cs-vs code{font-size:12.5px}
+.cs-note{flex:1 1 340px;min-width:0;padding-left:14px;border-left:1px solid var(--line2);font-size:13px;color:var(--ink2)}
+.cs-note code{font-size:12px}
+.cs-facts{margin:0 0 14px}
+.cs-facts code{font-size:12px}
+.cstable{width:100%;max-width:920px;border-collapse:collapse;font-size:14px}
+.cstable th,.cstable td{padding:7px 16px 7px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;color:var(--ink2);white-space:nowrap}
+.cstable thead th{border-top:0;font-size:12.5px;color:var(--ink3)}
+.cstable tbody th{color:var(--ink)}
+.cstable td.cs-bar{width:48%;min-width:110px}
+.cs-bar i{display:block;height:7px;min-width:1px}
+.cs-bar .add{background:var(--ink);border-radius:0 2px 2px 0}
+.cs-bar .rem{margin-top:2px;height:5px;background:repeating-linear-gradient(-45deg,var(--ink3) 0 2px,transparent 2px 4px)}
+.cstable td.cs-n,.cstable thead th:nth-child(n+4){text-align:right;padding-right:0;padding-left:16px}
+.cstable td.cs-n{font:500 14px/1.5 var(--num);color:var(--ink)}
+.cstable td.cs-n.rem{color:var(--ink2)}
+.headline-t{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.headline-t code{font-size:13px}
+
+/* ---- 01-01: limits: the review after the changes, the table of every point one click away, "all off = v0.2.1" ---- */
+.lreview-a{padding:9px 0 6px;border-top:1px solid var(--line)}
+.lreview-ah{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;line-height:1.6}
+.lreview-ah b{font-weight:500;color:var(--ink)}
+.lreview-al{margin-top:2px}
+.lreview-al li{padding:6px 0 6px 20px;font-size:14px}
+.lreview-d{flex:1 1 100%;min-width:0}
+.lreview-d summary{cursor:pointer;font-size:13.5px;color:var(--ink2)}
+.lreview-d summary:hover{color:var(--ink)}
+.lreview-d summary i{margin-left:8px;font:600 12.5px/1 var(--num);font-style:normal;color:var(--ink3)}
+.lreview-d .tablewrap{margin-top:10px}
+.lreview-d table{width:100%}
+.lreview-d td:first-child{white-space:nowrap;font:600 13px/1.7 var(--num);color:var(--ink)}
+.lreview-d td:nth-child(2){min-width:7em}
+.lcompat{max-width:none;border-left-color:var(--ink3)}
+.lcompat-s{max-width:92ch;margin:6px 0 12px;font-size:15.5px;line-height:1.8;color:var(--ink)}
+.lcompat-t{margin-bottom:2px;font-size:13px;color:var(--ink3)}
+.lcompat-l{columns:2;column-gap:48px}
+.lcompat-l li{break-inside:avoid}
+.lcompat .lnote{max-width:118ch;font-size:13.5px;color:var(--ink2)}
+@media (max-width:1080px){
+  .lcompat-l{columns:1}
+}
+@media (max-width:760px){
+  .cs-note{flex-basis:100%;padding-left:0;border-left:0}
+  .cstable td.cs-bar,.cstable thead th:nth-child(3){display:none}      /* the bars go: the five rows and their numbers have to fit the width */
+  .cstable th,.cstable td{padding-right:10px}
+}
+@media (max-width:760px){
+  .fp-info.n2,.fp-info.n3{--n:1}
+  .fp-lane.empty{display:none}
+}
+.cstable td.cs-n{font-size:15px}
+
+/* Compact measurements in the existing card column. */
+.card-text,.card-ev{min-width:0}
+.part-reading h4{color:var(--ink);line-height:1.6}
+.part-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.45}
+.part-table :is(th,td){text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);font-weight:400}
+.part-table tr>:first-child{padding-left:0}
+.part-table tr>:last-child{padding-right:0}
+.part-table thead{color:var(--ink2);font-size:12px}
+.part-table .share{background:linear-gradient(to right,var(--b) var(--share),var(--line2) var(--share)) left bottom/100% 2px no-repeat}
+.part-reading .res-text{margin:7px 0 0;overflow-wrap:anywhere}
+@media (max-width:480px){.part-table{font-size:12px}.part-table :is(th,td){padding:6px 3px}}
