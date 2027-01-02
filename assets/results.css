@@ -110,3 +110,15 @@ td.rail div:after{content:"";position:absolute;top:-6px;bottom:-6px;left:50%;wid
 .local-example{display:inline-block;margin-left:1em}
 @media(max-width:560px){.local-example{display:block;margin-left:0}.actions{flex-wrap:wrap}.headline p{font-size:14px}.proof-head b{font-size:15px}}
 @media(min-width:761px) and (max-width:860px){.early td,.early th{font-size:13px}}
+/* Keep labels aligned with the figures even with the older global table styles. */
+.ballots th:not(:first-child),.early th:not(:first-child){text-align:right}
+.ballots tbody th,.early tbody th{font-size:inherit;color:var(--ink);vertical-align:middle}
+.ballots td,.early td{vertical-align:middle}
+.ballots th:last-child,.early th:last-child{padding-right:6px}
+.ballots th.rail{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .ballots tbody th,.early tbody th{font-size:13px}
+ .ballots th:last-child,.early th:last-child{padding-right:2px}
+}
+@media(max-width:560px){.ballots th:last-child{padding-right:0}}
+@media(max-width:370px){.ballots tbody th,.early tbody th{font-size:12px}}
