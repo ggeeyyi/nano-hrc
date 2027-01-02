@@ -25,9 +25,9 @@ const films = [
   ['face','搬家第一晚','两边都用最后六秒拍面部。先看搬箱子的构图，再看近景里眼睛和嘴角怎样变化。']
 ];
 const intros = {
-  faces:['人脸建模','按同一人物描述分别建模，切换视角看五官、皮肤和口型。','四位虚构人物均由 Astra 按同一轮题目制作。两侧独立建模，脸形和发型也可能改变。棚拍静帧只能展示局部外观，无法判断连续表演。'],
+  faces:['人脸建模','按同一人物描述分别建模，切换视角看五官、皮肤和口型。','四位虚构人物均由作者乙 按同一轮题目制作。两侧独立建模，脸形和发型也可能改变。棚拍静帧只能展示局部外观，无法判断连续表演。'],
   scenes:['场景精细度','同一机位，拖动分界线查看差异。也可以聚焦画面后按左右方向键。','每组共用起始布局和相机。两种实验设置都放宽了建模预算，并给出物件尺度提示。第二种还标出焦点范围内细节较少的区域。画面来自不同批次，不能把差异归因于单一改动，也不能据此推断整片更真实。'],
-  plans:['多方案分镜','同题同步播放。点时间轴上的任一镜头，可让两边跳到同一时刻。','两边均由 Astra 策划。中选稿从三份独立分镜中选出。方块预演用于看构图、动作和剪辑节奏。候选的创作要求也有变化，无法单独判断挑选的作用或成片质量。']
+  plans:['多方案分镜','同题同步播放。点时间轴上的任一镜头，可让两边跳到同一时刻。','两边均由作者乙 策划。中选稿从三份独立分镜中选出。方块预演用于看构图、动作和剪辑节奏。候选的创作要求也有变化，无法单独判断挑选的作用或成片质量。']
 };
 let section, dispose = () => {};
 const state = {person:0, angle:0, room:0, author:0, method:0, crop:0, film:0};
@@ -55,7 +55,7 @@ function showScenes() {
   const prefix='media/'+sceneFiles[room]+'-'+author+'-';
   const methodName=method?'尺度提示 + 焦内检查':'尺度提示';
   const paths=[prefix+'base',prefix+(method?'both':'scale')];
-  work.innerHTML='<div class="toolbar">'+options('room','选择布景',sceneNames)+options('author','作者',['Astra','Opus'])+options('method','实验设置',['尺度提示','尺度提示 + 焦内检查'])+'</div>'+
+  work.innerHTML='<div class="toolbar">'+options('room','选择布景',sceneNames)+options('author','作者',['作者乙','作者甲'])+options('method','实验设置',['尺度提示','尺度提示 + 焦内检查'])+'</div>'+
     '<div class="scenery">'+caption('前 · 基线','后 · '+methodName)+
     '<div class="wipe" style="--split:50%;--pos:'+(['50%','12.5%','50%','87.5%'][crop])+'">'+
     paths.map((p,i)=>'<div class="layer '+(crop?'detail':'')+'"><img alt="'+sceneNames[room]+' · '+(i?methodName:'基线')+'" src="'+p+(crop?'-4k':'')+'.webp"></div>').join('')+

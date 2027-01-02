@@ -544,7 +544,7 @@
       gBy.hidden = isX; gModel.hidden = isX || st.by === 'model' || CM.length < 2; gGroup.hidden = isX || st.by !== 'model' || OG.length < 2;
       var info = isX ? F.extra.filter(function (e) { return 'x:' + e.id === st.brief; })[0] : F.briefs.filter(function (b) { return b.id === st.brief; })[0];
       tests.textContent = info ? (info.note || info.tests || '') : '';
-      var ps = (!isX && info && info.passes) || [1];
+      var ps = (!isX && st.by !== 'model' && info && info.passes) || [1];
       if (ps.indexOf(st.pass) < 0) st.pass = ps[0];
       gPass.hidden = ps.length < 2;
       if (!gPass.hidden) gPass.replaceChild(segs(ps.map(function (k) { return [k, UI.pass_n.replace('{n}', k)]; }), st.pass, function (v) { st.pass = +v; update(); }), gPass.lastChild);
